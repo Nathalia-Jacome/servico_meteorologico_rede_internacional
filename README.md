@@ -24,12 +24,12 @@ Uma rede internacional de monitoramento climático precisa definir regras confi�
 
 Com base nos percentis extremos empíricos (`P95` e `P99`), foi proposta a seguinte matriz de calibração:
 
-| Evento Monitorado | Escopo / Segmentação | Atenção (Amarelo) | Emergência (Vermelho) | Extremo Histórico | 
-| ----- | ----- | ----- | ----- | ----- | 
-| **Chuva Forte (`> 0 mm`)** | Rede Global | `>= 17,9 mm` (P95) | `>= 28,4 mm` (P99) | `58,4 mm` | 
-| **Rajadas de Vento** | Rede Global (foco AR, BR, FR) | `>= 28,5 km/h` (P95) | `>= 39,8 km/h` (P99)\* | `97,7 km/h` | 
-| **Calor Extremo** | Tropical (`|lat| <= 23,5°`) | `>= 32,0 °C` (P95) | `>= 35,1 °C` (P99) | `39,7 °C` | 
-| **Frio / Congelamento** | Temperada/Alta (`|lat| > 23,5°`) | `<= 0,8 °C` (P05) | `<= -3,2 °C` (P01) | `-9,2 °C` | 
+| Evento Monitorado | Escopo / Segmentação | Atenção (Amarelo) | Emergência (Vermelho) | Extremo Histórico |
+| :--- | :--- | :--- | :--- | :--- |
+| **Chuva Forte (`> 0 mm`)** | Rede Global | `>= 17,9 mm` (P95) | `>= 28,4 mm` (P99) | `58,4 mm` |
+| **Rajadas de Vento** | Rede Global (foco AR, BR, FR) | `>= 28,5 km/h` (P95) | `>= 39,8 km/h` (P99)* | `97,7 km/h` |
+| **Calor Extremo** | Tropical (`\|lat\| <= 23,5°`) | `>= 32,0 °C` (P95) | `>= 35,1 °C` (P99) | `39,7 °C` |
+| **Frio / Congelamento** | Temperada/Alta (`\|lat\| > 23,5°`) | `<= 0,8 °C` (P05) | `<= -3,2 °C` (P01) | `-9,2 °C` |
 
 *\*Complementarmente ao P99, recomenda-se protocolo específico de vendaval severo a partir de `50,0 km/h`.*
 
@@ -39,18 +39,17 @@ Durante o cruzamento entre `pais` e `latitude`, verificou-se que a atribuição 
 
 ## Ferramentas e Tecnologias Utilizadas
 
-| Categoria | Ferramenta / Biblioteca | Aplicação no Projeto | 
-| ----- | ----- | ----- | 
-| **Linguagem** | Python 3 | Desenvolvimento completo do pipeline de auditoria, estatística e visualização. | 
-| **Manipulação e Estatística** | Pandas | Ingestão dos CSVs, tipagem temporal (`to_datetime`), cruzamento de bases (`merge`), agregações (`groupby`), segmentação por faixas (`cut`), cálculo de percentis (`quantile`) e detecção de outliers (IQR). | 
-| **Visualização de Dados** | Plotly (`graph_objects` e `subplots`) | Criação de gráficos interativos com padrão executivo (histograma de rajadas, boxplot por zonas climáticas, barras comparativas, lollipop chart e painéis temporais). | 
-| **IA Generativa (Copiloto Técnico)** | Engenharia de Prompt e Assistência por IA | Apoio estruturado na prototipação e refinamento visual dos gráficos em Plotly, revisão de qualidade de código e organização da documentação executiva, mantendo validação integral de todas as métricas diretamente em Pandas. | 
-| **Ambiente de Execução** | Google Colab | Execução em nuvem com leitura direta dos arquivos via link `raw` do GitHub, garantindo reprodutibilidade sem necessidade de upload local. | 
-| **Versionamento e Documentação** | Git, GitHub e Markdown | Organização da estrutura de diretórios, controle de versão e entrega de laudo técnico executivo. | 
+| Categoria | Ferramenta / Biblioteca | Aplicação no Projeto |
+| :--- | :--- | :--- |
+| **Linguagem** | Python 3 | Desenvolvimento completo do pipeline de auditoria, estatística e visualização. |
+| **Manipulação e Estatística** | Pandas | Ingestão dos CSVs, tipagem temporal (`to_datetime`), cruzamento de bases (`merge`), agregações (`groupby`), segmentação por faixas (`cut`), cálculo de percentis (`quantile`) e detecção de outliers (IQR). |
+| **Visualização de Dados** | Plotly (`graph_objects` e `subplots`) | Criação de gráficos interativos com padrão executivo (histograma de rajadas, boxplot por zonas climáticas, barras comparativas, lollipop chart e painéis temporais). |
+| **Ambiente de Execução** | Google Colab | Execução em nuvem com leitura direta dos arquivos via link `raw` do GitHub, garantindo reprodutibilidade sem necessidade de upload local. |
+| **Versionamento e Documentação** | Git, GitHub e Markdown | Organização da estrutura de diretórios, controle de versão e entrega de laudo técnico executivo. |
 
 ## Estrutura do Repositório
 
-```
+```text
 servico_meteorologico_rede_internacional/
 ├── data/
 │   ├── estacoes.csv                                        # Cadastro das 10.050 estações (chave: estacao_id)
@@ -66,9 +65,7 @@ servico_meteorologico_rede_internacional/
 ## Como Executar
 
 1. Abra o arquivo `notebook/sv_meteorologico_rede_internacional.ipynb` diretamente no **Google Colab** ou em ambiente Jupyter local.
-
 2. Execute as células em sequência (`Reiniciar sessão e executar tudo`). Os datasets são carregados automaticamente a partir da pasta `data/` deste repositório.
-
 3. Para consultar a síntese executiva sem abrir o código, acesse o laudo técnico na pasta `docs/`.
 
 ## Autoria
